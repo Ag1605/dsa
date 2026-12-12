@@ -10,43 +10,41 @@ public:
     int distributeCandies(vector<int>& candyType) {
 
         // Create an unordered_set to store unique candy types.
-        // Duplicate candy types will automatically be ignored.
-        unordered_set<int> st(candyType.begin(), candyType.end());
+        unordered_set<int> ans;
 
-        // Total number of candies.
-        int n = candyType.size();
+        // Traverse the candyType vector.
+        for (int nums : candyType) {
 
-        // The sister can receive at most half of the candies.
-        int half = n / 2;
+            // Insert the candy type into the set.
+            // Duplicate values are automatically ignored.
+            ans.insert(nums);
+        }
 
-        // Number of different candy types available.
-        int uniqueCandies = st.size();
-
-        // We need to return the maximum possible number
-        // of different candy types the sister can receive.
+        // Find the maximum number of different candies
+        // the sister can receive.
         //
-        // Case 1: If unique candies are less than half,
-        // she can receive only the available unique types.
-        //
-        // Case 2: If unique candies are greater than or equal
-        // to half, she can receive half candies, all different.
-        return min(uniqueCandies, half);
+        // ans.size() = Total unique candy types.
+        // candyType.size() / 2 = Maximum candies she can receive.
+        int ok = min((int)ans.size(), (int)candyType.size() / 2);
+
+        // Return the maximum number of different candy types.
+        return ok;
     }
 };
 
 int main() {
 
-    // Input candy types.
+    // Input array of candy types.
     vector<int> candyType = {1, 1, 2, 2, 3, 3};
 
-    // Create Solution object.
+    // Create an object of Solution class.
     Solution obj;
 
-    // Call the function.
+    // Call the function and store the answer.
     int result = obj.distributeCandies(candyType);
 
-    // Print the answer.
-    cout << "Maximum different candies: " << result << endl;
+    // Print the result.
+    cout << result << endl;
 
     return 0;
 }
