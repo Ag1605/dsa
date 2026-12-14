@@ -15,7 +15,7 @@ public:
         int col = 0;
 
         int count = 0;
-
+// j
         while (row >= 0 && col < n)
         {
 
